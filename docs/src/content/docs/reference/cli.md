@@ -137,7 +137,7 @@ copperhead route            # route on a scratch copy and report; the board is n
 copperhead route --write    # also write the route, when it connects something and adds no DRC finding
 ```
 
-Routes the board's unrouted connections with the configured autorouter (Freerouting): exports the board through KiCad's own `pcbnew`, runs the router as a separate program on a scratch copy, and splices only the new tracks, arcs and vias into the board, keeping every other byte. Before reporting it refills the pours, adds stitching vias where the route starved a thermal pad or split a pour, drops routed copper that connects nothing, and runs DRC. Makes **no LLM calls and no network requests**. Setup is in [Board routing](https://github.com/copperheadhq/copperhead#board-routing-optional).
+Routes the board's unrouted connections with the configured autorouter (Freerouting): exports the board through KiCad's own `pcbnew`, runs the router as a separate program on a scratch copy, and splices only the new tracks, arcs and vias into the board, keeping every other byte. Before reporting it refills the pours, adds stitching vias where the route starved a thermal pad or split a pour, drops routed copper that connects nothing, and runs DRC. Makes **no LLM calls and no network requests**. Setup is in [Board routing](https://github.com/copperheadhq/copperhead#board-routing-optional); what it does on real boards is in the [routing survey](/reference/routing-survey/).
 
 Each run writes a transcript under `.copperhead/runs/<ts>/`, with the routed board beside it as `routed.kicad_pcb` whether or not it was written.
 
